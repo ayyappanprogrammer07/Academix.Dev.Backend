@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Academix.Admin.Application/Academix.Admin.Application.csproj" />
+  <Project Path="Academix.Admin.infrastructure/Academix.Admin.infrastructure.csproj" />
+  <Project Path="Academix.Admin/Academix.Admin.csproj" />
+</Solution>
