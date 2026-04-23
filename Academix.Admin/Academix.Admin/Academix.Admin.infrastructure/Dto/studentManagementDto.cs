@@ -126,4 +126,12 @@ namespace Academix.Admin.infrastructure.Dto
         }
 
     }
+
+    public class responseDto
+    { 
+        public bool IsUnique { get; set; }
+
+        public string? message { get; set; }
+    }
+
 }

@@ -1,4 +1,5 @@
 ﻿using Academix.Admin.Application.interfaceservice;
+using Academix.Admin.infrastructure.Dto;
 using Academix.Admin.infrastructure.interfacerepo;
 using System;
 using System.Collections.Generic;
@@ -56,9 +57,10 @@ namespace Academix.Admin.Application.Services
         {
             return _studentmanagementrepoInterface.getcountnewmonth();
         }
-        public bool isregnouniqueornot(string regno)
+        public responseDto isregnouniqueornot(string regno)
         {
-            return _studentmanagementrepoInterface.isregnouniqueornot(regno);
+            responseDto result = _studentmanagementrepoInterface.isregnouniqueornot(regno);
+            return result;
         }
 
         public InsertStudentResponseDTO updatestudentrecord(InsertStudentRequestDTO _insertStudentRequestDTO)

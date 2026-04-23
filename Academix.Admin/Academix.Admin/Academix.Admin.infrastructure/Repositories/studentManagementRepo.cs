@@ -1,4 +1,5 @@
 ﻿using Academix.Admin.infrastructure.Database;
+using Academix.Admin.infrastructure.Dto;
 using Academix.Admin.infrastructure.interfacerepo;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -409,9 +410,9 @@ namespace Academix.Admin.infrastructure.Repositories
 
 
         //This Responsible For Check Whether Regno Unique Or Not.
-        public bool isregnouniqueornot(string regno)
+        public responseDto isregnouniqueornot(string regno)
         {
-            bool result;
+            responseDto result = new responseDto();
             int count = 0;
             try
             {
@@ -423,20 +424,23 @@ namespace Academix.Admin.infrastructure.Repositories
                         cmd.Parameters.AddWithValue("@regno", regno);
                         connection.Open();
                         count = Convert.ToInt32(cmd.ExecuteScalar());
-                        if (count == 0)
+                        if (count == 1)
                         {
-                            result = true;
+                            result.IsUnique = true;
+                            result.message = "This is Unique";
                         }
                         else
                         {
-                            result = false;
+                            result.IsUnique = false;
+                            result.message = "This is not Unique";
                         }
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
-                result = false;
+                result.IsUnique = false;
+                result.message = $"There is some exception : Error =>\n{e}"; 
             }
             return result;
         }

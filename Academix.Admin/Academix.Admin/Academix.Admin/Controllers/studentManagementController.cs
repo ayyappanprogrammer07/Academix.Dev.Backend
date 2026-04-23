@@ -1,4 +1,5 @@
 ﻿using Academix.Admin.Application.interfaceservice;
+using Academix.Admin.infrastructure.Dto;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using static Academix.Admin.infrastructure.Dto.studentManagementDto;
@@ -81,9 +82,10 @@ namespace Academix.Admin.Controllers
 
         [HttpGet]
         [Route("isregnouniqueornot")]
-        public bool isregnouniqueornot(string regno)
+        public responseDto isregnouniqueornot(string regno)
         {
-            return _studentmanagementserviceInterface.isregnouniqueornot(regno);
+            responseDto result = _studentmanagementserviceInterface.isregnouniqueornot(regno);
+            return result;
         }
 
         [HttpPost]

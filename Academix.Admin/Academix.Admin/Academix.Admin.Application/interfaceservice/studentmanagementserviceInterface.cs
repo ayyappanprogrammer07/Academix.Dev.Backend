@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Academix.Admin.infrastructure.Dto;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using static Academix.Admin.infrastructure.Dto.studentManagementDto;
@@ -19,7 +20,7 @@ namespace Academix.Admin.Application.interfaceservice
         public Boysandgirlscount GetTotalBoysandGirlscount();
 
         public int getcountnewmonth();
-        public bool isregnouniqueornot(string regno);
+        public responseDto isregnouniqueornot(string regno);
 
         public InsertStudentResponseDTO updatestudentrecord(InsertStudentRequestDTO _insertStudentRequestDTO);
 
